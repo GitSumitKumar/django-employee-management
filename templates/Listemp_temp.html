@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<table class="table table-bordered" width="100%">
+
+    <tr>
+        <th>EmployeeNo</th>
+        <th>EmployeeName</th>
+        <th>EmployeeJob</th>
+        <th>EmployeeSalary</th>
+        <th>Edit</th>
+        <th>Delete</th>
+    </tr>
+
+    {% for emp in qs %}
+
+    <tr>
+        <td>{{ emp.empno }}</td>
+        <td>{{ emp.ename }}</td>
+        <td>{{ emp.job }}</td>
+        <td>{{ emp.salary }}</td>
+
+        <td>
+            <a href="/editemp/{{ emp.empno }}/">Edit</a>
+        </td>
+
+        <td>
+            <a href="/delemp/{{ emp.empno }}/">Delete</a>
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

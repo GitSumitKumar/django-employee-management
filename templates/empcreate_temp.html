@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<form action="/create/" method="post">
+
+    {% csrf_token %}
+
+    <table class="table table-bordered" width="50%" align="center">
+
+        <tr>
+            <td>EmployeeNO</td>
+            <td>
+                <input type="text" name="empno">
+            </td>
+        </tr>
+
+        <tr>
+            <td>EmployeeName</td>
+            <td>
+                <input type="text" name="ename">
+            </td>
+        </tr>
+
+        <tr>
+            <td>EmployeeJob</td>
+            <td>
+                <input type="text" name="job">
+            </td>
+        </tr>
+
+        <tr>
+            <td>EmployeeSalary</td>
+            <td>
+                <input type="text" name="salary">
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <input type="submit" value="create">
+            </td>
+
+            <td>
+                <input type="reset" value="clear">
+            </td>
+        </tr>
+
+    </table>
+
+</form>
+
+{% endblock %}
